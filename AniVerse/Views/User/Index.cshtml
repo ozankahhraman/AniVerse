@@ -1,0 +1,50 @@
+﻿@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+@model IPagedList<User>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Kullanıcı Listesi</h1>
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Ad</th>
+        <th>Şifre</th>
+        <th>Rol</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.UserId</td>
+            <td>@item.UserName</td>
+            <td>@item.UserPassword</td>
+            <td>@if (item.UserRole == "A")
+                {
+                    <span>Admin</span>
+                }
+                else
+                {
+                    <span>Kullanıcı</span>
+				}
+                }
+            </td>
+            <td><a class="btn btn-success" href="/User/UpdateUser/@item.UserId">Güncelle</a></td>
+            @if (item.Status == false)
+            {
+                <td><a class="btn btn-outline-danger" href="/User/RemoveUser/@item.UserId">Pasif</a></td>
+            }
+            else
+            {
+                <td><a class="btn btn-info" href="/User/RemoveUser/@item.UserId">Aktif</a></td>
+            }
+
+        </tr>
+    }
+</table>
+@Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new { page }))
+<a class="btn btn-warning" href="/User/AddUser">Ekle</a>

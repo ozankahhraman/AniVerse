@@ -1,0 +1,99 @@
+﻿@model List<Movie>
+
+<div class="top-brands">
+	<div class="container">
+		<h3 style="text-align:center; margin-bottom:30px;">Animeler</h3>
+		<div class="row">
+			@foreach (var item in Model.Where(m => m.Status == true))
+			{
+				<div class="col-md-3 col-sm-6 mb-4">
+					<div class="anime-card" style="
+						position: relative;
+						background-color: #fff;
+						border-radius: 10px;
+						overflow: hidden;
+						box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+						transition: transform 0.3s ease;
+						text-align: center;">
+						
+						<!-- Kalp ikonu -->
+						<div class="heart-icon" style="
+							position: absolute;
+							top: 10px;
+							left: 10px;
+							background: rgba(255,255,255,0.9);
+							border-radius: 50%;
+							width: 40px;
+							height: 40px;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							cursor: pointer;
+							transition: all 0.3s;">
+							<i class="fa-solid fa-heart" style="color: #ff4d6d; font-size: 18px;"></i>
+							<span class="tooltip-text" style="
+								visibility: hidden;
+								opacity: 0;
+								position: absolute;
+								top: 50px;
+								left: 50%;
+								transform: translateX(-50%);
+								background-color: #ff4d6d;
+								color: #fff;
+								padding: 5px 10px;
+								border-radius: 5px;
+								font-size: 12px;
+								transition: opacity 0.3s;">
+								Listeye Ekle
+							</span>
+						</div>
+
+						<img src="@item.MovieImageUrl"
+							 alt="@item.MovieName"
+							 style="width: 100%; height: 300px; object-fit: cover;" />
+
+						<div style="padding: 15px;">
+							<h4 style="font-weight: bold; margin-bottom: 10px;">@item.MovieName</h4>
+
+							<p style="font-size: 14px; color: #666; min-height: 60px;">
+								@{
+									var shortDesc = item.MovieDescription?.Length > 100
+										? item.MovieDescription.Substring(0, 100) + "..."
+										: item.MovieDescription;
+								}
+								@shortDesc
+							</p>
+
+							<div style="margin-top: 10px;">
+								<span style="font-size: 16px; color: gold;">
+									<i class="fa-solid fa-star"></i> @item.MoviePoints
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</div>
+
+<!-- Hover efektleri -->
+<style>
+	.anime-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+	}
+
+	.heart-icon:hover {
+		background: #ff4d6d;
+	}
+
+	.heart-icon:hover i {
+		color: #fff;
+	}
+
+	.heart-icon:hover .tooltip-text {
+		visibility: visible;
+		opacity: 1;
+	}
+</style>

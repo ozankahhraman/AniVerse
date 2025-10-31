@@ -1,0 +1,55 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = "AddMovie";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Anime Güncelle</h1>
+<br />
+@{
+    var selectedCategories = ViewBag.SelectedCategoryIds as int[] ?? new int[] { };
+    var allCategories = ViewBag.Categories as List<Category>;
+}
+@using (Html.BeginForm("UpdateMovie", "Movie", FormMethod.Post))
+{
+	@Html.HiddenFor(x => x.MovieId)
+    @Html.Label("Anime Adı:")
+    @Html.TextBoxFor(x => x.MovieName, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.MovieName, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Yapım Tarihi:")
+    @Html.TextBoxFor(x => x.MovieDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    <br />
+    @Html.Label("Yapımcı:")
+    @Html.TextBoxFor(x => x.MovieProducer, new { @class = "form-control" })
+    <br />
+    @Html.Label("Kapak Resmi:")
+    @Html.TextBoxFor(x => x.MovieImageUrl, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("Kategori:")
+    @foreach (var category in allCategories)
+    {
+        <div class="form-check">
+            <input type="checkbox" name="selectedCategoryIds" value="@category.CategoryId"
+                   class="form-check-input"
+                   @(selectedCategories.Contains(category.CategoryId) ? "checked" : "") />
+            <label class="form-check-label">@category.CategoryName</label>
+        </div>
+    }
+    <br />
+    @Html.Label("Bölüm Sayısı:")
+    @Html.TextBoxFor(x => x.MovieParts, new { @class = "form-control", type = "number" })
+    @Html.ValidationMessageFor(x => x.MovieParts, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("IMBD Puanı:")
+    @Html.TextBoxFor(x => x.MoviePoints, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.MoviePoints, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Anime Açıklama:")
+    @Html.TextAreaFor(x => x.MovieDescription, new { @class = "form-control" })
+    <br />
+    <button class="btn btn-success">Güncelle</button>
+}
+
+

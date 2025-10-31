@@ -1,0 +1,28 @@
+﻿<div class="custom-navbar">
+    <div class="container d-flex justify-content-between align-items-center py-2">
+
+        <!-- Sol: Logo -->
+        <div class="navbar-left">
+            <a href="/" class="logo">Aniverse</a>
+        </div>
+
+        <!-- Orta: Arama + Kullanıcı -->
+        <div class="navbar-center d-flex align-items-center">
+            <form action="/Movie/Search" method="get" class="search-form me-3">
+                <input type="text" name="query" placeholder="Anime ara..." />
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="navbar-user dropdown">
+                <a href="#" class="dropdown-toggle user-icon" data-toggle="dropdown">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+                <ul class="dropdown-menu user-menu">
+                    <li><a href="/Login"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</a></li>
+                    <li><a href="/Register"><i class="fa-solid fa-user-plus"></i> Kayıt Ol</a></li>
+                    <li><a href="/WatchList"><i class="fa-solid fa-heart"></i> Listem</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

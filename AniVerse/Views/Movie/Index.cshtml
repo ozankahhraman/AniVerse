@@ -1,0 +1,75 @@
+﻿@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+@model IPagedList<Movie>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Anime Listesi</h1>
+<br />
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Ad</th>
+        <th>Açıklama</th>
+        <th>Yapım Yılı</th>
+        <th>Yapımcı</th>
+        <th>Resmi</th>
+        <th>Bölüm Sayısı</th>
+        <th>Puanı</th>
+        <th>Kategorileri</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MovieId</td>
+            <td>@item.MovieName</td>
+            <td>
+                @{
+                    var shortDesc = item.MovieDescription.Length > 50
+                    ? item.MovieDescription.Substring(0, 50) + "..."
+                    : item.MovieDescription;
+                }
+                <span class="short-desc">@shortDesc</span>
+                @if (item.MovieDescription.Length > 50)
+                {
+                    <span class="full-desc" style="display:none;">@item.MovieDescription</span>
+                    <a href="javascript:void(0);" class="toggle-desc">Daha fazlasını gör</a>
+                }
+            </td>
+            <td>@item.MovieDate</td>
+            <td>@item.MovieProducer</td>
+            <td><a href="@item.MovieImageUrl"><img src="@item.MovieImageUrl" height="70" /></a></td>
+            <td>@item.MovieParts</td>
+            <td>@item.MoviePoints</td>
+            <td>
+                @{
+                    var aktifKategoriler = item.Categories?.Where(c => c.Status).ToList();
+                }
+                @if (aktifKategoriler != null && aktifKategoriler.Any())
+                {
+                    @string.Join(",",aktifKategoriler.Select(c=> c.CategoryName))
+                }
+                else
+                {
+                  <span>Kategori Yok</span>  
+                }
+            </td>
+            <td><a class="btn btn-success" href="/Movie/UpdateMovie/@item.MovieId">Güncelle</a></td>
+            @if (item.Status == false)
+            {
+                <td><a class="btn btn-outline-danger" href="/Movie/RemoveMovie/@item.MovieId">Pasif</a></td>
+            }
+            else
+            {
+                <td><a class="btn btn-info" href="/Movie/RemoveMovie/@item.MovieId">Aktif</a></td>
+            }
+
+        </tr>
+    }
+</table>
+@Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new { page }))
+<a class="btn btn-warning" href="/Movie/AddMovie">Ekle</a>

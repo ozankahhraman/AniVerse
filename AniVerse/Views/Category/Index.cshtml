@@ -1,0 +1,41 @@
+﻿@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+@model IPagedList<Category>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Kategori Listesi</h1>
+<br/>
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Ad</th>
+        <th>Açıklama</th>
+        <th>Detaylar</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.CategoryId</td>
+            <td>@item.CategoryName</td>
+            <td>@item.CategoryDescription</td>
+            <td><a class="btn btn-primary" href="/Category/Details/@item.CategoryId">Animeler</a></td>
+            <td><a class="btn btn-success" href="/Category/UpdateCategory/@item.CategoryId">Güncelle</a></td>
+            @if(item.Status == false)
+            {
+                <td><a class="btn btn-outline-danger" href="/Category/RemoveCategory/@item.CategoryId">Pasif</a></td>
+            }
+            else
+            {
+                <td><a class="btn btn-info" href="/Category/RemoveCategory/@item.CategoryId">Aktif</a></td>
+            }
+
+        </tr>
+    }
+</table>
+@Html.PagedListPager((IPagedList)Model, page => Url.Action("Index", new { page }))
+<a class="btn btn-warning" href="/Category/AddCategory">Ekle</a>

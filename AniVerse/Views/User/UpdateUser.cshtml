@@ -1,0 +1,22 @@
+﻿@model User
+@{
+    ViewData["Title"] = "UpdateUser";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Kullanıcı Güncelle</h1>
+<br />
+@using (Html.BeginForm("UpdateUser", "User", FormMethod.Post))
+{
+    <input type="hidden" asp-for="UserId" />
+    @Html.Label("Ad:")
+    @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+    <br />
+    @Html.Label("Şifre:")
+    @Html.TextBoxFor(x => x.UserPassword, new { @class = "form-control" })
+    <br />
+    @Html.Label("Rol:")
+    @Html.TextBoxFor(x => x.UserRole, new { @class = "form-control" })
+    <br />
+    <button class="btn btn-success">Güncelle</button>
+}

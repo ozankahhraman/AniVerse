@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+@await Component.InvokeAsync("_LayoutHeadComponentPartial")
+<body class="sb-nav-fixed">
+	@await Component.InvokeAsync("_LayoutNavbarComponentPartial")
+    <div id="layoutSidenav">
+		@await Component.InvokeAsync("_LayoutSidebarComponentPartial")
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                @RenderBody()
+                </div>
+            </main>
+			@await Component.InvokeAsync("_LayoutFooterComponentPartial")
+        </div>
+    </div>
+	@await Component.InvokeAsync("_LayoutScriptComponentPartial")
+</body>
+</html>

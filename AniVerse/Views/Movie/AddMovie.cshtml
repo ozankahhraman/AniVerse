@@ -1,0 +1,46 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = "AddMovie";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Anime Ekle</h1>
+<br />
+@using (Html.BeginForm("AddMovie", "Movie", FormMethod.Post))
+{
+    @Html.Label("Anime Adı:")
+    @Html.TextBoxFor(x => x.MovieName, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.MovieName, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Yapım Tarihi:")
+    @Html.TextBoxFor(x => x.MovieDate, "{0:yyyy-MM-dd}",new { @class = "form-control",type="date" })
+    <br />
+    @Html.Label("Yapımcı:")
+    @Html.TextBoxFor(x => x.MovieProducer, new { @class = "form-control" })
+    <br />
+    @Html.Label("Kapak Resmi:")
+    @Html.TextBoxFor(x => x.MovieImageUrl, new { @class = "form-control" })
+    <br />
+    @Html.Label("Kategori:")
+    @foreach (var category in ViewBag.Categories)
+    {
+        <div>
+            <input type="checkbox" name="selectedCatecoryIds" value="@category.CategoryId" />
+			<label>@category.CategoryName</label>
+        </div>
+    }
+    <br />
+    @Html.Label("Bölüm Sayısı:")
+    @Html.TextBoxFor(x => x.MovieParts, new { @class = "form-control",type="number"})
+    @Html.ValidationMessageFor(x => x.MovieParts, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("IMBD Puanı:")
+    @Html.TextBoxFor(x => x.MoviePoints, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.MoviePoints, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Anime Açıklama:")
+    @Html.TextAreaFor(x => x.MovieDescription, new { @class = "form-control" })
+    <br />
+    <button class="btn btn-success">Kaydet</button>
+}
+

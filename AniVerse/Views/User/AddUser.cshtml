@@ -1,0 +1,25 @@
+﻿@model User
+@{
+    ViewData["Title"] = "AddUser";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Kullanıcı Ekle</h1>
+<br />
+@using (Html.BeginForm("AddUser", "User", FormMethod.Post))
+{
+    @Html.Label("Kullanıcı Adı:")
+    @Html.TextBoxFor(x => x.UserName, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.UserName, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Şifre:")
+    @Html.TextBoxFor(x => x.UserPassword, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.UserPassword, "", new { @class = "text-danger" })
+    <br />
+    @Html.Label("Rol:")
+    @Html.TextBoxFor(x => x.UserRole, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.UserRole, "", new { @class = "text-danger" })
+    <br />
+    <button class="btn btn-success">Kaydet</button>
+}
+

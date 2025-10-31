@@ -1,0 +1,112 @@
+﻿/* Genel navbar */
+.custom-navbar {
+    background: #1a1a1a;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 8px 0;
+}
+
+/* Logo */
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #ff4d6d;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+    .logo:hover {
+        color: #ff7f7f;
+        transform: scale(1.05);
+    }
+
+/* Arama kutusu */
+.search-form {
+    display: flex;
+    align-items: center;
+    background: #2a2a2a;
+    border-radius: 30px;
+    padding: 6px 12px;
+}
+
+    .search-form input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #fff;
+        padding: 6px 10px;
+        width: 200px;
+        font-size: 15px;
+    }
+
+    .search-form button {
+        background: none;
+        border: none;
+        color: #ff4d6d;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .search-form button:hover {
+            color: #fff;
+        }
+
+/* Kullanıcı ikonu */
+.user-icon {
+    color: #fff;
+    font-size: 32px; /* büyütüldü */
+    transition: 0.3s;
+    margin-left: 10px;
+}
+
+    .user-icon:hover {
+        color: #ff4d6d;
+        transform: scale(1.1);
+    }
+
+/* Dropdown menü */
+.user-menu {
+    background: #2a2a2a;
+    border: none;
+    padding: 10px 0;
+    min-width: 180px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-top: 8px;
+}
+
+    .user-menu li {
+        list-style: none;
+    }
+
+        .user-menu li a {
+            color: #fff;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+            .user-menu li a:hover {
+                background: #ff4d6d;
+                color: #fff;
+            }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .custom-navbar .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-form input {
+        width: 140px;
+    }
+}
